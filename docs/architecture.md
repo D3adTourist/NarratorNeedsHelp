@@ -1,6 +1,6 @@
 # Architecture
 
-NarratorNeedsHelp is a Next.js App Router application. Pages and route handlers live in `src/app`. Domain rules live in `src/server`. Presentation for the hold, writing desk, register, and moderation live in `src/features`. Motion helpers live in `src/rendering`. Design tokens live in `src/design`.
+NarratorNeedsHelp is a Next.js App Router application. Pages and route handlers live in `src/app`. Domain rules live in `src/server`. Presentation for the hold, writing desk, register, and moderation live in `src/features`. The living room field lives in `src/features/atmosphere` and `src/rendering/ink-field.ts`. Motion helpers live in `src/rendering`. Design tokens live in `src/design`.
 
 ## Persistence
 

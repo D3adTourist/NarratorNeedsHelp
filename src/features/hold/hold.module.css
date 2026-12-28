@@ -31,6 +31,10 @@
   color: var(--ink-soft);
 }
 
+.kicker {
+  color: var(--mark);
+}
+
 .title {
   margin: 0.4rem 0 0.8rem;
   font-family: var(--font-thought), serif;
@@ -51,6 +55,7 @@
 .fragment {
   position: absolute;
   padding: var(--space-3) 0;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--paper) 72%, transparent);
 }
 
 .attend {
@@ -84,6 +89,11 @@
 
 .attended .body {
   color: var(--ink);
+}
+
+.attended {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--stamp);
 }
 
 .unfinished .body::after {
@@ -142,7 +152,7 @@
 @media (max-width: 800px) {
   .room {
     display: block;
-    padding: var(--space-5) var(--space-4) 11rem;
+    padding: var(--space-5) var(--space-4) 15rem;
     overflow: auto;
   }
 
