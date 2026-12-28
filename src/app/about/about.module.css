@@ -1,0 +1,26 @@
+.page {
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-5) 9rem;
+  max-width: 40rem;
+}
+
+.kicker {
+  font-family: var(--font-machine), sans-serif;
+  font-size: var(--machine);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--ink-soft);
+}
+
+.title {
+  font-family: var(--font-thought), serif;
+  font-weight: 480;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.copy {
+  font-size: 1.2rem;
+  line-height: 1.55;
+}

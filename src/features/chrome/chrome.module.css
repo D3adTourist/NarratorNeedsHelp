@@ -1,0 +1,74 @@
+.strip {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) 1fr auto;
+  gap: var(--space-3);
+  align-items: end;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: linear-gradient(to top, var(--room) 62%, transparent);
+  font-family: var(--font-machine), sans-serif;
+  font-size: var(--machine);
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.wordmark {
+  font-family: var(--font-thought), serif;
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.hour,
+.kind,
+.actions a,
+.actions button,
+.kinds a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+  justify-content: center;
+  max-width: 36rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: flex-end;
+}
+
+.actions a,
+.actions button,
+.kinds a:hover,
+.wordmark:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 800px) {
+  .strip {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding-bottom: var(--space-3);
+  }
+
+  .kinds,
+  .actions {
+    justify-content: flex-start;
+  }
+}

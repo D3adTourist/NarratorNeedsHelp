@@ -1,0 +1,93 @@
+.page {
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-5) 9rem;
+  max-width: 46rem;
+}
+
+.meta,
+.tools,
+.unfinishedNote,
+.report,
+.context {
+  font-family: var(--font-machine), sans-serif;
+  font-size: var(--machine);
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  color: var(--ink-soft);
+}
+
+.title {
+  margin: 0.6rem 0 1.2rem;
+  font-family: var(--font-thought), serif;
+  font-weight: 480;
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.body {
+  white-space: pre-wrap;
+  font-family: var(--font-read), serif;
+  font-size: 1.28rem;
+  line-height: 1.55;
+}
+
+.thought .body,
+.unfinished .body,
+.observation .body {
+  font-family: var(--font-thought), serif;
+  font-size: clamp(1.7rem, 4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.letter .body {
+  max-width: 34rem;
+  margin-left: 8%;
+}
+
+.memory .body {
+  columns: 1;
+}
+
+.slip .body {
+  transform: translate3d(1px, 0, 0);
+}
+
+.unfinished .body::after {
+  content: "";
+  display: inline-block;
+  width: 3rem;
+  border-bottom: 1px solid var(--stamp);
+  margin-left: 0.4rem;
+}
+
+.tools {
+  margin-top: var(--space-6);
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  max-width: 24rem;
+  text-transform: none;
+}
+
+.report select,
+.report textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0.4rem;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

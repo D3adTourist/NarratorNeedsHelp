@@ -1,0 +1,52 @@
+.page {
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-5) 9rem;
+  max-width: 36rem;
+}
+
+.kicker,
+.form,
+.panel,
+.lead {
+  font-family: var(--font-read), serif;
+}
+
+.kicker {
+  font-family: var(--font-machine), sans-serif;
+  font-size: var(--machine);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--ink-soft);
+}
+
+.title {
+  font-family: var(--font-thought), serif;
+  font-weight: 480;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: -0.04em;
+}
+
+.form,
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  padding: 0.35rem 0;
+}
+
+.form button,
+.panel button {
+  align-self: flex-start;
+  color: var(--stamp);
+  font-family: var(--font-machine), sans-serif;
+  text-transform: lowercase;
+}
