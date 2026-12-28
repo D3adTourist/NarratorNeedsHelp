@@ -1,15 +1,19 @@
 :root {
-  --room: #e4e1d6;
-  --room-shade: #d5d1c4;
-  --paper: #f4f1e8;
-  --ink: #1b1915;
-  --ink-soft: #5d574d;
-  --rule: #b4afa2;
-  --stamp: #7c3228;
-  --mark: #314036;
-  --held: #efe6c9;
-  --focus: #1b1915;
-  --danger: #7c3228;
+  --room: #e6c4b0;
+  --room-shade: #d4a58c;
+  --paper: #f7e7d6;
+  --ink: #2b211c;
+  --ink-soft: #6d5348;
+  --rule: #c48b72;
+  --stamp: #9c3a34;
+  --mark: #2f5c4c;
+  --held: #efd39a;
+  --focus: #2b211c;
+  --danger: #9c3a34;
+  --dusk: #3c4a6e;
+  --bloom: #c45a4c;
+  --pollen: #d39a3c;
+  --celadon: #6f9a84;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;

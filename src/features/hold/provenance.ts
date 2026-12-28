@@ -8,8 +8,11 @@ export function provenanceLabel(submission: SerializedSubmission) {
 }
 
 export function excerpt(body: string, kind: SerializedSubmission["kind"]) {
-  if (kind === "unfinished") return body;
-  const limit = kind === "story" || kind === "fiction" || kind === "letter" ? 140 : 180;
+  if (kind === "unfinished") {
+    if (body.length <= 120) return body;
+    return `${body.slice(0, 120).trim()}…`;
+  }
+  const limit = kind === "story" || kind === "fiction" || kind === "letter" ? 96 : 140;
   if (body.length <= limit) return body;
   return `${body.slice(0, limit).trim()}…`;
 }

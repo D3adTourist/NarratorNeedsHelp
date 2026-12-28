@@ -52,7 +52,7 @@ export function occupy(
   }
 
   return {
-    top: `${Math.min(74, Math.max(2, 3 + index * 18 + jitterY * 0.4))}%`,
+    top: `${Math.min(76, Math.max(2, 2 + index * 20 + jitterY * 0.4))}%`,
     left: `${Math.min(18, Math.max(0, (index % 2) * 10 + jitterX * 0.3))}%`,
     width: `${kind === "observation" ? 72 : Math.min(88, bias.width + 42)}%`,
     rotate: kind === "memory" ? rotate * 0.25 : rotate * 0.35,

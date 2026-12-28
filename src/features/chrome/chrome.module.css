@@ -57,7 +57,7 @@
 .actions button,
 .kinds a:hover,
 .wordmark:hover {
-  color: var(--ink);
+  color: var(--stamp);
 }
 
 @media (max-width: 800px) {
@@ -65,6 +65,7 @@
     grid-template-columns: 1fr;
     gap: var(--space-2);
     padding-bottom: var(--space-3);
+    background: linear-gradient(to top, var(--room) 78%, transparent);
   }
 
   .kinds,

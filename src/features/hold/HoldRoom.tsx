@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SerializedSubmission } from "@/lib/serialize";
+import { animateMastTitle } from "@/rendering/mast-motion";
 import { occupy } from "@/rendering/occupancy";
 import { prefersReducedMotion } from "@/rendering/reduced-motion";
 import type { SubmissionKind } from "@/server/validation/submission";
@@ -22,6 +23,7 @@ function remember(id: string) {
 
 export function HoldRoom({ initial }: { initial: SerializedSubmission[] }) {
   const roomRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const router = useRouter();
   const params = useSearchParams();
   const kind = params.get("kind") as SubmissionKind | null;
@@ -93,17 +95,35 @@ export function HoldRoom({ initial }: { initial: SerializedSubmission[] }) {
     return () => window.clearTimeout(timer);
   }, [attended]);
 
+  useEffect(() => {
+    const title = titleRef.current;
+    if (!title) return;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    void animateMastTitle(title).then((cleanup) => {
+      if (cancelled) {
+        cleanup();
+        return;
+      }
+      stop = cleanup;
+    });
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, []);
+
   useGSAP(
     () => {
       if (prefersReducedMotion() || !roomRef.current) return;
-      const nodes = roomRef.current.querySelectorAll("[data-fragment]");
+      const nodes = roomRef.current.querySelectorAll("[data-fragment] button");
       gsap.fromTo(
         nodes,
-        { y: 10 },
-        { y: 0, duration: 0.7, stagger: 0.06, ease: "power2.out" },
+        { y: 28, x: (index) => (index % 2 === 0 ? -16 : 18) },
+        { y: 0, x: 0, duration: 0.95, stagger: 0.08, ease: "power3.out" },
       );
 
-      const boxes = [...nodes].map((node) => ({
+      const boxes = [...roomRef.current.querySelectorAll("[data-fragment]")].map((node) => ({
         node: node as HTMLElement,
         rect: (node as HTMLElement).getBoundingClientRect(),
       }));
@@ -115,8 +135,8 @@ export function HoldRoom({ initial }: { initial: SerializedSubmission[] }) {
           const overlapX = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left);
           const overlapY = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top);
           if (overlapX > 80 && overlapY > 36) {
-            gsap.to(a.node, { y: -8, duration: 0.9, ease: "power1.out" });
-            gsap.to(b.node, { y: 10, duration: 0.9, ease: "power1.out" });
+            gsap.to(a.node.querySelector("button"), { y: -10, duration: 0.9, ease: "power1.out" });
+            gsap.to(b.node.querySelector("button"), { y: 12, duration: 0.9, ease: "power1.out" });
           }
         }
       }
@@ -138,7 +158,7 @@ export function HoldRoom({ initial }: { initial: SerializedSubmission[] }) {
     <main id="main" ref={roomRef} className={styles.room}>
       <header className={styles.mast}>
         <p className={styles.kicker}>the hold</p>
-        <h1 className={styles.title}>
+        <h1 ref={titleRef} className={styles.title}>
           Not everything
           <br />
           needs an audience.
