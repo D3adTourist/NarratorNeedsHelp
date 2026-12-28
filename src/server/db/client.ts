@@ -20,7 +20,10 @@ async function openDatabase() {
   const url = process.env.DATABASE_URL;
 
   if (url) {
-    const pool = new Pool({ connectionString: url });
+    const pool = new Pool({
+      connectionString: url,
+      ssl: url.includes("supabase.") ? { rejectUnauthorized: false } : undefined,
+    });
     const db = drizzlePg({ client: pool, schema });
     await migratePg(db, { migrationsFolder });
     return db;

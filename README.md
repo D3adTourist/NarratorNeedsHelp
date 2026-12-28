@@ -10,7 +10,7 @@ No moral lessons. No edits. No explanations required.
 - Yarn 1.22
 - For production: PostgreSQL
 
-Local development does not need Docker. If `DATABASE_URL` is unset, the app stores data in `./pgdata` using PGlite.
+Local development does not need Docker. If `DATABASE_URL` is unset, the app stores data in `./pgdata` using PGlite. For hosted Postgres, including Supabase, set `DATABASE_URL` to the session pooler URI.
 
 ## Setup
 
