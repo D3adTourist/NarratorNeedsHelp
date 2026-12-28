@@ -1,0 +1,173 @@
+.room {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(14rem, 20rem) 1fr;
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-5) 8.5rem;
+  gap: var(--space-5);
+  overflow: hidden;
+}
+
+.mast {
+  position: relative;
+  z-index: 4;
+  max-width: 22rem;
+}
+
+.field {
+  position: relative;
+  min-height: 70vh;
+}
+
+.kicker,
+.meta,
+.enter,
+.roomActions,
+.peripheral {
+  font-family: var(--font-machine), sans-serif;
+  font-size: var(--machine);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--ink-soft);
+}
+
+.title {
+  margin: 0.4rem 0 0.8rem;
+  font-family: var(--font-thought), serif;
+  font-weight: 480;
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-variation-settings: "SOFT" 40, "WONK" 1, "opsz" 72;
+}
+
+.philosophy {
+  margin: 0;
+  max-width: 16rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.fragment {
+  position: absolute;
+  padding: var(--space-3) 0;
+}
+
+.attend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  width: 100%;
+  text-align: left;
+}
+
+.body {
+  display: block;
+  font-family: var(--font-thought), serif;
+  font-size: clamp(1.25rem, 2.4vw, 2.15rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  white-space: pre-wrap;
+}
+
+.fragmentTitle {
+  font-family: var(--font-read), serif;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.waiting .body {
+  color: var(--ink);
+  opacity: 0.78;
+}
+
+.attended .body {
+  color: var(--ink);
+}
+
+.unfinished .body::after {
+  content: "";
+  display: inline-block;
+  width: 2.4rem;
+  height: 0.08em;
+  margin-left: 0.35rem;
+  background: var(--stamp);
+  vertical-align: middle;
+  opacity: 0.7;
+}
+
+.memorySlip .body {
+  transform: translate3d(1.5px, -1px, 0);
+  text-shadow: 1px 0 0 color-mix(in srgb, var(--stamp) 28%, transparent);
+}
+
+.enter {
+  display: inline-block;
+  margin-top: var(--space-2);
+  color: var(--stamp);
+  text-decoration: none;
+}
+
+.peripheral {
+  position: absolute;
+  right: var(--space-5);
+  bottom: 9rem;
+  width: min(18rem, 70vw);
+  z-index: 6;
+}
+
+.peripheral p {
+  margin: 0.4rem 0;
+  font-family: var(--font-thought), serif;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.roomActions {
+  position: absolute;
+  left: var(--space-5);
+  bottom: 7.4rem;
+  display: flex;
+  gap: var(--space-4);
+  z-index: 7;
+}
+
+.roomActions button {
+  color: var(--ink);
+}
+
+@media (max-width: 800px) {
+  .room {
+    display: block;
+    padding: var(--space-5) var(--space-4) 11rem;
+    overflow: auto;
+  }
+
+  .field {
+    min-height: 0;
+  }
+
+  .fragment {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    transform: none !important;
+    margin-bottom: var(--space-5);
+  }
+
+  .mast {
+    max-width: none;
+  }
+
+  .roomActions,
+  .peripheral {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+  }
+}

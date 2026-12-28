@@ -1,0 +1,26 @@
+:root {
+  --room: #e4e1d6;
+  --room-shade: #d5d1c4;
+  --paper: #f4f1e8;
+  --ink: #1b1915;
+  --ink-soft: #5d574d;
+  --rule: #b4afa2;
+  --stamp: #7c3228;
+  --mark: #314036;
+  --held: #efe6c9;
+  --focus: #1b1915;
+  --danger: #7c3228;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.85rem;
+  --space-4: 1.35rem;
+  --space-5: 2.1rem;
+  --space-6: 3.4rem;
+  --space-7: 5.5rem;
+
+  --measure: 38rem;
+  --machine: 0.72rem;
+  --motion-fast: 180ms;
+  --motion-room: 720ms;
+}

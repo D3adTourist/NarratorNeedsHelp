@@ -1,0 +1,30 @@
+.page {
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-5) 9rem;
+  max-width: 48rem;
+}
+
+.kicker {
+  font-family: var(--font-machine), sans-serif;
+  font-size: var(--machine);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--ink-soft);
+}
+
+.page ul {
+  list-style: none;
+  padding: 0;
+}
+
+.page li {
+  border-top: 1px solid var(--rule);
+  padding: var(--space-3) 0;
+}
+
+.page button {
+  margin-right: var(--space-3);
+  color: var(--stamp);
+  font-family: var(--font-machine), sans-serif;
+  text-transform: lowercase;
+}

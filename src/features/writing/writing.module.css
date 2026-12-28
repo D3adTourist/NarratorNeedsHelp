@@ -1,0 +1,108 @@
+.desk {
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-5) 9rem;
+  max-width: 52rem;
+}
+
+.kicker,
+.field span,
+.marks legend,
+.footer,
+.marks button {
+  font-family: var(--font-machine), sans-serif;
+  font-size: var(--machine);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--ink-soft);
+}
+
+.title {
+  margin: 0.3rem 0;
+  font-family: var(--font-thought), serif;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 480;
+}
+
+.lead {
+  margin: 0 0 var(--space-5);
+  color: var(--ink-soft);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field,
+.bodyField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field input,
+.bodyField textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  padding: 0.4rem 0 0.6rem;
+}
+
+.bodyField textarea {
+  min-height: 42vh;
+  resize: vertical;
+  border: 0;
+  font-family: var(--font-thought), serif;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.marks {
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+}
+
+.marks legend {
+  width: 100%;
+  margin-bottom: 0.3rem;
+}
+
+.marks button {
+  color: var(--ink-soft);
+}
+
+.chosen {
+  color: var(--ink) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.footer button {
+  color: var(--stamp);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.sr-only,
+:global(.sr-only) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
